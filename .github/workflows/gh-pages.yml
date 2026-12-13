@@ -28,6 +28,15 @@ jobs:
         env:
           LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
         run: npm run fetch-dev-content
+      - name: Use procedural fallback for the private track model
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from "node:fs";
+          const path = "public/tracks/rwanda_official_short/track_data.json";
+          const track = JSON.parse(readFileSync(path, "utf8"));
+          delete track.metadata.mesh;
+          writeFileSync(path, `${JSON.stringify(track)}\n`);
+          NODE
       - name: Build for GitHub Pages
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ format('/{0}', github.event.repository.name) }}
