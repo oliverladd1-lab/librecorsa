@@ -33,6 +33,7 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: ${{ format('/{0}', github.event.repository.name) }}
           NEXT_PUBLIC_SITE_URL: ${{ format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
           NEXT_PUBLIC_HOSTED_CONTENT: "1"
+          NEXT_PUBLIC_HOSTED_ALLOW: "rwanda_official_short,lc26,lc25"
           NEXT_PUBLIC_BUILD: ${{ github.sha }}
           LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
         run: npm run build
