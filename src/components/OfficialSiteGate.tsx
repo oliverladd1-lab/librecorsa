@@ -9,6 +9,7 @@ import { inForeignEmbed } from "@/lib/embed";
 import { SITE_URL } from "@/lib/site";
 
 const SITE_HOST = new URL(SITE_URL).host;
+const IS_OFFICIAL_SITE = new URL(SITE_URL).hostname === "librecorsa.org";
 
 type Where = "pending" | "own" | "embedded";
 
@@ -26,7 +27,7 @@ const notYet = (): Where => "pending";
 export function OfficialSiteGate({ children }: { children: React.ReactNode }) {
   const state = useSyncExternalStore(subscribe, where, notYet);
   if (state === "pending") return null;
-  if (state === "own") return <>{children}</>;
+  if (state === "own" || !IS_OFFICIAL_SITE) return <>{children}</>;
   return <EmbeddedNotice />;
 }
 

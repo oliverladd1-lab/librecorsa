@@ -24,8 +24,18 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
-      - run: npm run fetch-dev-content
-      - run: npm run build
+      - name: Fetch playable hosted content
+        env:
+          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+        run: npm run fetch-dev-content
+      - name: Build for GitHub Pages
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ format('/{0}', github.event.repository.name) }}
+          NEXT_PUBLIC_SITE_URL: ${{ format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+          NEXT_PUBLIC_HOSTED_CONTENT: "1"
+          NEXT_PUBLIC_BUILD: ${{ github.sha }}
+          LIBRECORSA_CONTENT_KEY: ${{ secrets.LIBRECORSA_CONTENT_KEY }}
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
