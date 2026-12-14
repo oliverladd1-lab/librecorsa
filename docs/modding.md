@@ -392,6 +392,17 @@ It changes nothing in the package. A car that doesn't drive sanely, or a circuit
 
 In the desktop app, each package in your mods folder has a **Test** button in the **Mods** panel. It runs the same test with the launcher's converter tools and shows what it found below, under **Convert from another game**. A package imported into the browser's own storage isn't a folder the tools can read: put it in the mods folder to test it. In a clone's dev server, run the command above.
 
+## Bundling mods in a self-hosted web build
+
+The official site does not load folder-based mods. A self-hosted build can opt in for its own hostname and bundle the packages as static files:
+
+1. Put each validated package in `public/mods/<author.name>/`. The package and its assets must be licensed for redistribution.
+2. Set `NEXT_PUBLIC_MODS_HOSTS` at build time to the exact hostname serving the game (for GitHub Pages, `<owner>.github.io`). Do not include a scheme or path. The GitHub Pages workflow in this fork sets its owner hostname automatically.
+3. Run `npm run mod -- index` before `npm run build`. This checks the packages and writes `public/mods/_index.json`; the Pages workflow does this automatically.
+4. Include the package files in your repository and deploy. `public/mods/` is gitignored for local development, so use `git add -f public/mods/<author.name>` for packages you intend to publish.
+
+The build's base path is applied to package requests, so project Pages sites such as `https://owner.github.io/repo/` can serve the same package layout.
+
 ## Testing locally in a git clone
 
 Because `npm run dev` does not run the production service worker, packages imported via the **Mods** panel cannot serve their files during local dev. Instead, place your unpacked package folder in `public/mods/` (gitignored) and generate the local index:

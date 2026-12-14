@@ -23,11 +23,17 @@ export const MOD_ID_PREFIX = "mod:";
 export const MODS_PATH = "/mods";
 
 /**
- * Whether a copy of the game served from this host takes mods: the offline launcher and a clone's dev server, both on
- * this computer (loopback). A copy on the web has no Mods panel, reads no packages and asks for nothing under MODS_PATH:
- * mods are files on the player's own computer, as in other sims, and the site everyone plays on carries none of it.
+ * Whether this host serves mod packages: the offline launcher and dev server on loopback, plus any web hosts explicitly
+ * named by the self-hosted build. The official site doesn't opt in; its players' mods stay on their own devices.
  */
-export const modsAvailableOn = (hostname: string): boolean => /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/i.test(hostname);
+const SELF_HOSTED_MODS_HOSTS = new Set(
+  (process.env.NEXT_PUBLIC_MODS_HOSTS ?? "")
+    .split(",")
+    .map((host) => host.trim().toLowerCase())
+    .filter(Boolean),
+);
+export const modsAvailableOn = (hostname: string): boolean =>
+  /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/i.test(hostname) || SELF_HOSTED_MODS_HOSTS.has(hostname.toLowerCase());
 
 /**
  * `author.name`: lowercase, the author's name first so two modders' packages never share an id. With a local id, a
