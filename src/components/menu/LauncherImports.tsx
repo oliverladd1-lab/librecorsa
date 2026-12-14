@@ -80,6 +80,8 @@ const kindLabel = (tx: Tx, kind: ImportKind): string => {
       return tx("kindSdCar");
     case "blender-track":
       return tx("kindBlenderTrack");
+    case "sketchfab-car":
+      return tx("kindSketchfabCar");
     case "archive":
       return tx("kindArchive");
     case "file":

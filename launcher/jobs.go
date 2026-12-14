@@ -467,7 +467,7 @@ func (js *jobs) startConvert(name, itemPath string, hasItem bool, lines string) 
 	if err != nil || info.Mode()&fs.ModeSymlink != 0 || !(info.IsDir() || info.Mode().IsRegular()) {
 		return nil, errBadImportArg
 	}
-	if info.Mode().IsRegular() && sniffArchive(readHead(root, name, 8)) == "" {
+	if info.Mode().IsRegular() && sniffArchive(readHead(root, name, 8)) == "" && !(strings.EqualFold(filepath.Ext(name), ".glb")) {
 		return nil, errBadImportArg
 	}
 	entry := detectImport(root, name, js.conv.Importers, js.scanner, time.Now().Add(convertWait))
@@ -793,7 +793,13 @@ func (js *jobs) stageItem(ctx context.Context, j *job, name string, it importIte
 	case info.Mode().IsRegular():
 		format := sniffArchive(readHead(src, name, 8))
 		if format == "" {
-			return fail(errNoItem)
+			if it.Kind != kindSketchfabCar || !strings.EqualFold(filepath.Ext(name), ".glb") {
+				return fail(errNoItem)
+			}
+			if err := st.fromGlbFile(src, name); err != nil {
+				return fail(err)
+			}
+			break
 		}
 		a, err := openArchive(src, name, format)
 		if err != nil {
@@ -817,6 +823,63 @@ func (js *jobs) stageItem(ctx context.Context, j *job, name string, it importIte
 		return fail(fmt.Errorf("%s %w", it.Name, errChangedWhileCopied))
 	}
 	return filepath.Join(dir, folder), cleanup, nil
+}
+
+// fromGlbFile stages a standalone car model, its same-name settings, and nearby text notices without copying unrelated
+// files from the import folder.
+func (st *stager) fromGlbFile(src *os.Root, name string) error {
+	glb, err := src.Lstat(name)
+	if err != nil || !glb.Mode().IsRegular() {
+		return errNoItem
+	}
+	settings := strings.TrimSuffix(name, filepath.Ext(name)) + ".json"
+	var settingsInfo os.FileInfo
+	if info, err := src.Lstat(settings); err == nil {
+		if info.Mode()&fs.ModeSymlink != 0 {
+			return fmt.Errorf("%s %w", settings, errLinkInImport)
+		}
+		if !info.Mode().IsRegular() {
+			return fmt.Errorf("%s is not a plain settings file", settings)
+		}
+		settingsInfo = info
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	total := glb.Size()
+	if settingsInfo != nil {
+		total += settingsInfo.Size()
+	}
+	st.total(total)
+	if err := st.dest.Mkdir(st.folder, 0o700); err != nil {
+		return err
+	}
+	copyFile := func(source, target string, before os.FileInfo) error {
+		current, err := src.Lstat(source)
+		if err != nil || !current.Mode().IsRegular() || !os.SameFile(before, current) {
+			return fmt.Errorf("%s %w", source, errChangedWhileCopied)
+		}
+		in, err := src.Open(source)
+		if err != nil {
+			return err
+		}
+		opened, statErr := in.Stat()
+		if statErr != nil || !opened.Mode().IsRegular() || !os.SameFile(current, opened) {
+			in.Close()
+			return fmt.Errorf("%s %w", source, errChangedWhileCopied)
+		}
+		defer in.Close()
+		return st.w.file(st.ctx, st.dest, st.folder+"/"+target, in)
+	}
+	if err := copyFile(name, filepath.Base(name), glb); err != nil {
+		return err
+	}
+	if settingsInfo != nil {
+		if err := copyFile(settings, filepath.Base(settings), settingsInfo); err != nil {
+			return err
+		}
+	}
+	st.dirTexts(src, ".")
+	return nil
 }
 
 // stager copies or unpacks one item into the staging folder

@@ -11,6 +11,7 @@ Put the download here as it is: a .zip, .7z or .rar archive. Or copy the circuit
   Speed Dreams circuit    data/tracks/<category>/<name>  (its <name>.xml track definition)
   Speed Dreams car        data/cars/models/<name>        (its <name>.xml and its model)
   Your own circuit        a folder holding Blender's .glb export and its settings .json
+  Sketchfab car           a standalone .glb file, optionally with a same-name .json for wheel settings
 
 The circuit or car can be deeper inside: in content/cars/ or content/tracks/, under a wrapper folder, beside a
 readme, or in an archive inside the archive. A pack of several is listed one by one. An archive with a password, or

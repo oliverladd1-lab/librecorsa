@@ -1,6 +1,8 @@
 package main
 
 import (
+	"archive/zip"
+	"context"
 	"errors"
 	"os"
 	"path/filepath"
@@ -42,6 +44,7 @@ func importFixture(t *testing.T) string {
 		"my-circuit/my_circuit.glb":      "glTF",
 		"my-circuit/my_circuit.json":     "{}",
 		"glb_without_settings/thing.glb": "glTF",
+		"direct-car.glb":                 "glTF",
 		// Unzipped into a folder of its own name
 		"nested_track/nested_track/models.ini":       "",
 		"nested_track/nested_track/ui/ui_track.json": "{}",
@@ -59,12 +62,13 @@ func TestDetectImports(t *testing.T) {
 	if err := os.Symlink(filepath.Join(dir, "ks_mazda_mx5"), filepath.Join(dir, "linked_car")); err != nil {
 		t.Logf("no symlinks here: %v", err)
 	}
+
 	root, err := os.OpenRoot(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer root.Close()
-	list, err := listImports(root, []string{kindACTrack, kindBlenderTrack}, newArchiveScanner(dir, nil), time.Now().Add(5*time.Second))
+	list, err := listImports(root, []string{kindACTrack, kindBlenderTrack, kindSketchfabCar}, newArchiveScanner(dir, nil), time.Now().Add(5*time.Second))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -84,7 +88,8 @@ func TestDetectImports(t *testing.T) {
 		"sd_car_without_model": {kindUnknown, ""},
 		"qiddiya":              {kindUnknown, ""},
 		"my-circuit":           {kindBlenderTrack, "my-circuit/my_circuit.glb"},
-		"glb_without_settings": {kindUnknown, ""},
+		"glb_without_settings": {kindSketchfabCar, "glb_without_settings/thing.glb"},
+		"direct-car.glb":       {kindSketchfabCar, "direct-car.glb"},
 		"nested_track":         {kindACTrack, "nested_track/nested_track"},
 		"mx5.zip":              {kindArchive, ""},
 		"notes.txt":            {kindFile, ""},
@@ -102,8 +107,8 @@ func TestDetectImports(t *testing.T) {
 		if e.Kind != w.kind || e.Source != w.source {
 			t.Errorf("%s: got %s %q, want %s %q", name, e.Kind, e.Source, w.kind, w.source)
 		}
-		if avail := e.Kind == kindACTrack || e.Kind == kindBlenderTrack; e.Available != avail {
-			t.Errorf("%s: available %v, want %v (the converter has only ac-track and blender-track)", name, e.Available, avail)
+		if avail := e.Kind == kindACTrack || e.Kind == kindBlenderTrack || e.Kind == kindSketchfabCar; e.Available != avail {
+			t.Errorf("%s: available %v, want %v (the converter has ac-track, blender-track and sketchfab-car)", name, e.Available, avail)
 		}
 	}
 	for _, hidden := range []string{"README.txt", ".hidden"} {
@@ -113,6 +118,113 @@ func TestDetectImports(t *testing.T) {
 	}
 	if len(got) != len(want) {
 		t.Errorf("listed %d entries, want %d", len(got), len(want))
+	}
+}
+
+func TestStageStandaloneGLB(t *testing.T) {
+	sourceDir, destDir := t.TempDir(), t.TempDir()
+	writeFiles(t, sourceDir, map[string]string{
+		"car.glb":     "glTF",
+		"car.json":    `{"class":"gt3"}`,
+		"readme.txt":  "Model credit",
+		"unrelated.x": "leave out",
+	})
+	src, err := os.OpenRoot(sourceDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer src.Close()
+	dest, err := os.OpenRoot(destDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer dest.Close()
+	st := &stager{ctx: context.Background(), dest: dest, folder: "car", total: func(int64) {}}
+	st.w = newUnpackWriter(1<<20, nil, nil)
+	if err := st.fromGlbFile(src, "car.glb"); err != nil {
+		t.Fatal(err)
+	}
+	st.writeTexts()
+	for file, want := range map[string]string{
+		"car/car.glb":    "glTF",
+		"car/car.json":   `{"class":"gt3"}`,
+		"car/readme.txt": "Model credit",
+	} {
+		got, err := os.ReadFile(filepath.Join(destDir, file))
+		if err != nil || string(got) != want {
+			t.Errorf("%s: got %q, err %v; want %q", file, got, err, want)
+		}
+	}
+	if _, err := os.Stat(filepath.Join(destDir, "car", "unrelated.x")); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("copied unrelated file: %v", err)
+	}
+	if kind, file := detectFolder(rootTree{dest}, "car"); kind != kindSketchfabCar || file != "car.glb" {
+		t.Errorf("staged car detected as %s %q, want sketchfab-car car.glb", kind, file)
+	}
+}
+
+func TestDetectSketchfabCarInArchive(t *testing.T) {
+	dir := t.TempDir()
+	file, err := os.Create(filepath.Join(dir, "ferrari.zip"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	archive := zip.NewWriter(file)
+	for name, content := range map[string]string{
+		"source/499p.glb":  "glTF",
+		"source/499p.json": `{"class":"hypercar"}`,
+	} {
+		entry, err := archive.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := entry.Write([]byte(content)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := archive.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		t.Fatal(err)
+	}
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer root.Close()
+	list, err := listImports(root, []string{kindSketchfabCar}, newArchiveScanner(dir, nil), time.Now().Add(5*time.Second))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(list) != 1 || list[0].Kind != kindSketchfabCar || !list[0].Available || list[0].Source != "ferrari.zip/source/499p.glb" {
+		t.Fatalf("archive detection: %+v", list)
+	}
+	if len(list[0].Items) != 1 || !list[0].Items[0].InArchive || list[0].Items[0].Path != "source" {
+		t.Errorf("archive item: %+v", list[0].Items)
+	}
+	format := sniffArchive(readHead(root, "ferrari.zip", 8))
+	a, err := openArchive(root, "ferrari.zip", format)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer a.Close()
+	stagedDir := t.TempDir()
+	dest, err := os.OpenRoot(stagedDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer dest.Close()
+	st := &stager{ctx: context.Background(), dest: dest, folder: "source", total: func(int64) {}}
+	st.w = newUnpackWriter(maxUnpackBytes, nil, nil)
+	if err := st.fromArchive(a, []string{"source"}); err != nil {
+		t.Fatal(err)
+	}
+	if kind, file := detectFolder(rootTree{dest}, "source"); kind != kindSketchfabCar || file != "499p.glb" {
+		t.Errorf("staged archive item detected as %s %q, want sketchfab-car 499p.glb", kind, file)
+	}
+	if _, err := dest.Stat("source/499p.json"); err != nil {
+		t.Errorf("staged archive settings: %v", err)
 	}
 }
 

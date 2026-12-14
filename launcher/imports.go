@@ -79,6 +79,7 @@ const (
 	kindSDTrack      = "sd-track"
 	kindSDCar        = "sd-car"
 	kindBlenderTrack = "blender-track"
+	kindSketchfabCar = "sketchfab-car"
 	kindUnknown      = "unknown"
 	// An archive the launcher can't look into (yet: still being read, or of a format it doesn't read), or another file
 	kindArchive = "archive"
@@ -190,6 +191,12 @@ func detectImport(root *os.Root, name string, importers []string, sc *archiveSca
 			entry.Kind = kindArchive
 			entry.Problem = "It isn't the archive its name says: it may be damaged, cut short or still downloading."
 			return entry
+		case strings.EqualFold(path.Ext(name), ".glb"):
+			entry.Items = append(entry.Items, importItem{
+				Name: archiveBase(name),
+				Kind: kindSketchfabCar,
+				file: name,
+			})
 		default:
 			entry.Kind = kindFile
 			return entry
@@ -242,7 +249,11 @@ func detectImport(root *os.Root, name string, importers []string, sc *archiveSca
 		entry.Kind, entry.Available = first.Kind, first.Available
 		entry.Source = joinItemPath(name, first.Path)
 		if first.file != "" {
-			entry.Source += "/" + first.file
+			if info.Mode().IsRegular() && entry.Archive == "" {
+				entry.Source = name
+			} else {
+				entry.Source += "/" + first.file
+			}
 		}
 	}
 	return entry
@@ -475,9 +486,21 @@ func detectFolder(t importTree, dir string) (kind, file string) {
 	}
 	// A circuit modelled in Blender: its .glb export beside its settings, named alike
 	for _, g := range withExt(".glb") {
-		if has(strings.TrimSuffix(g, path.Ext(g)) + ".json") {
+		settings := strings.TrimSuffix(g, path.Ext(g)) + ".json"
+		if has(settings) {
+			config := strings.ToLower(string(t.head(joinItemPath(dir, settings), 64<<10)))
+			if strings.Contains(config, `"wheelnodes"`) || strings.Contains(config, `"tyrematerials"`) ||
+				strings.Contains(config, `"rootnode"`) || strings.Contains(config, `"class"`) ||
+				strings.Contains(config, `"base"`) || strings.Contains(config, `"paint"`) ||
+				strings.Contains(config, `"scale"`) || strings.Contains(config, `"year"`) {
+				continue
+			}
 			return kindBlenderTrack, g
 		}
+	}
+	// A standalone GLB is treated as a car; the generic importer checks its wheel geometry before packaging it.
+	if glbs := withExt(".glb"); len(glbs) > 0 {
+		return kindSketchfabCar, glbs[0]
 	}
 	return kindUnknown, ""
 }
