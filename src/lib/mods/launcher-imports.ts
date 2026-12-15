@@ -11,7 +11,7 @@
 const HEADER = { "X-LibreCorsa-Launcher": "1" } as const;
 
 /** The importers a folder can be recognised for (scripts/mods/importers/<kind>.ts), and what isn't one */
-export type ImportKind = "ac-track" | "ac-car" | "sd-track" | "sd-car" | "blender-track" | "unknown" | "archive" | "file" | "link";
+export type ImportKind = "ac-track" | "ac-car" | "sd-track" | "sd-car" | "blender-track" | "sketchfab-car" | "unknown" | "archive" | "file" | "link";
 
 /** A circuit or a car the launcher found in an entry of the import folder, wherever it is in it */
 export interface ImportItem {

@@ -35,6 +35,7 @@ lib/
 licences/            the full texts of the licences content may be shared under, which a package carries (`LICENSE-<id>.txt`)
 importers/
   <name>.ts          one per source: `npm run mod -- import <name>`
+  sketchfab-car.ts   generic glTF car importer: embedded metadata, wheel settings, licence and car package
   sd-track.circuits.json   Speed Dreams' circuits as its asset database lists them, each archive pinned by its sha256
 ```
 
@@ -58,7 +59,10 @@ Every importer does the same three things:
    circuit is built with the shared circuit builder (`scripts/tracks/build_blender_track.py`, or
    `port_ac_track.py` for an Assetto Corsa circuit) into `public/tracks/<working id>/`, run with `--no-register` so
    the game's own circuit list is never touched: the builder writes the circuit's listing beside its files
-   (`circuit.json`). A car is ported into a GLB laid out as the game's rig expects (docs/PORTING-CARS.md).
+   (`circuit.json`).    A car is ported into a GLB laid out as the game's rig expects (docs/PORTING-CARS.md). A Sketchfab car's GLB and
+   optional same-name JSON settings go to `port_sketchfab_car.py`, which detects common wheel names/materials or accepts
+   explicit wheel-node and tyre-material selectors. The importer carries embedded attribution and nearby licence
+   statements; non-shareable terms are marked for personal use.
    An Assetto Corsa circuit needs no entry in `AC_TRACKS`: given an id of its own and `--src`, `port_ac_track.py`
    reads its settings from the mod (`scripts/tracks/ac_mod_entry.py`), and `--entry-only <file>` writes them out
    without building, which is how `ac-track` names and credits the package before the build.

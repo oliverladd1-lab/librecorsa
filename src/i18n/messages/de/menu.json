@@ -1302,6 +1302,7 @@
     "kindSdTrack": "Speed-Dreams-Strecke",
     "kindSdCar": "Speed-Dreams-Auto",
     "kindBlenderTrack": "Blender-Strecke",
+    "kindSketchfabCar": "Sketchfab-GLB-Auto",
     "kindArchive": "Archiv",
     "kindFile": "Datei",
     "kindLink": "Verknüpfung",

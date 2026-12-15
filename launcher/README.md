@@ -333,6 +333,7 @@ run from the converter bundle. The game lists the package when it restarts; the 
 | `sd-track`      | an `.xml` whose `<params>` says `type="trackdef"`                             |
 | `sd-car`        | an `.xml` with a `<section name="Car">`, and an `.acc` or `.ac` model           |
 | `blender-track` | a `.glb` beside a `.json` of the same name (its settings)                     |
+| `sketchfab-car` | a standalone `.glb` file (optional same-name `.json` wheel settings)           |
 
 An archive (.zip, .7z or .rar, recognised by its first bytes, also inside another archive) is read where it is and
 listed with the circuits and cars in it, each converted alone or all together (Convert all); an encrypted or damaged

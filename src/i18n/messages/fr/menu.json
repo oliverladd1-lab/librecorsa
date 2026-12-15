@@ -1302,6 +1302,7 @@
     "kindSdTrack": "Circuit Speed Dreams",
     "kindSdCar": "Voiture Speed Dreams",
     "kindBlenderTrack": "Circuit Blender",
+    "kindSketchfabCar": "Voiture GLB Sketchfab",
     "kindArchive": "Archive",
     "kindFile": "Fichier",
     "kindLink": "Lien",

@@ -1,6 +1,6 @@
 # Importing mods from other games
 
-LibreCorsa can convert circuits and cars from Speed Dreams and Assetto Corsa, as well as circuits modelled in Blender, into [mod packages](modding.md). Each import converts the source assets, builds what the game needs (racing lines, AI plans, surfaces, and car rigs), validates the output as the game loads it, and writes a ready-to-drive package.
+LibreCorsa can convert circuits and cars from Speed Dreams and Assetto Corsa, circuits modelled in Blender, and car models from Sketchfab or other glTF sources into [mod packages](modding.md). Each import converts the source assets, builds what the game needs (racing lines, AI plans, surfaces, and car rigs), validates the output as the game loads it, and writes a ready-to-drive package.
 
 You can run an import in two ways:
 
@@ -19,6 +19,7 @@ The offline launcher converts circuits and cars from other games into mod packag
      - Assetto Corsa: `content/tracks/<name>` or `content/cars/<name>`
      - Speed Dreams: `data/tracks/<category>/<name>` or `data/cars/models/<name>`
      - Blender circuit: a folder containing the `.glb` export and its settings `.json`
+     - Sketchfab car: a `.glb` file on its own or in an archive; an optional same-name `.json` can select its wheels and class
 
    The content does not need to sit at the top level. The launcher searches inside wrapper folders, `content/cars/` or `content/tracks/`, folders alongside readmes or templates, and nested archives (see [Archives and folders the launcher reads](#archives-and-folders-the-launcher-reads)).
 2. Open the **Mods** panel in the window launched by the desktop app (other windows or browsers cannot run conversions). Under **Convert from another game**, each folder and archive appears with the items detected inside. Packs holding multiple circuits or cars list each item with its own **Convert** button plus a **Convert all** action.
@@ -83,12 +84,46 @@ npm run mod -- import <name> <folder>     # convert and package
 | `ac-track`      | an Assetto Corsa circuit mod (its track folder)                  |
 | `ac-car`        | an Assetto Corsa car mod (its `content/cars/<car>` folder)        |
 | `blender-track` | a circuit you modelled in Blender (its `.glb` and settings JSON) |
+| `sketchfab-car` | a Sketchfab or other glTF car model (`.glb`, with optional settings JSON) |
 
 Every importer also accepts:
 
 - `--package <author.name>`, `--name`, and `--version`: override the package ID, display name, and version (defaults are derived from the source).
 - `--out <folder>`: output directory. Defaults to `public/mods/`, which both the dev server and launcher serve (run `npm run dev` to load the package in-game).
 - `--keep-build`: retain intermediate working files for debugging (circuit builds in `public/tracks/` or the car's temporary working folder).
+
+### Sketchfab and glTF cars
+
+Import a standalone binary glTF car model (`.glb`) with `npm run mod -- import sketchfab-car car.glb`. The launcher also detects GLB files in folders and supported archives. A same-name `.json` file is optional; the importer reads embedded title, author, source URL, and licence metadata, packages the converted model with a suitable base physics model and sound, and retains nearby readme/licence statements.
+
+The importer recognizes common wheel-node names and tyre/tire material names. If automatic detection picks the wrong wheel meshes, put a settings file beside the model:
+
+```json
+{
+  "format": 1,
+  "name": "Example GT car",
+  "class": "gt3",
+  "year": 2024,
+  "rootNode": "RootNode",
+  "scale": 1,
+  "wheelNodes": {
+    "LF": "WHEEL_LF",
+    "RF": "WHEEL_RF",
+    "LR": "WHEEL_LR",
+    "RR": "WHEEL_RR"
+  },
+  "tyreMaterials": ["EXT_Tyre"],
+  "credit": {
+    "author": "Model creator",
+    "url": "https://sketchfab.com/3d-models/example",
+    "license": "CC BY 4.0"
+  }
+}
+```
+
+`wheelNodes` values may be a node name or a list of names for each corner. `rootNode` selects the model subtree when the file has wrapper transforms; otherwise the active scene is used. `scale` applies a positive scale to the source dimensions. Set `class` to one of the game's classes (`f1`, `gt3`, `hypercar`, `proto`, `stock`, `classic`, `road`, or `fs`) and optionally `base` to a matching physics model. The importer infers `hypercar` for recognizable LMDh/LMH/hypercar names and otherwise defaults to `gt3`; `--class` and `--base` can override the settings. Use `--help` for package and ID options.
+
+The importer carries a licence text only when the source's terms allow redistribution. Non-commercial or unclear terms, such as CC BY-NC-SA, are marked for personal use and must not be shared. Always verify the source's attribution and licence before distributing a converted package.
 
 ### Racing lines
 
