@@ -1,6 +1,6 @@
 # Making mods
 
-Mod packages add new circuits, cars, liveries, and physics variants to LibreCorsa without modifying the source code. Play them in the **LibreCorsa desktop app** (the offline launcher, [launcher/README.md](../launcher/README.md)): drop an unpacked package into `Documents/LibreCorsa/mods/`, import a `.zip` or folder in the **Mods** panel, or install one from a [catalogue](#sharing-packages-through-a-catalogue). The web version on librecorsa.org does not load mods, as mod files stay local on your computer. When developing in a clone, the dev server (`npm run dev`) also exposes the **Mods** panel.
+Mod packages add new circuits, cars, liveries, and physics variants to LibreCorsa without modifying the source code. Play them in the **LibreCorsa desktop app** (the offline launcher, [launcher/README.md](../launcher/README.md)): drop an unpacked package into `Documents/LibreCorsa/mods/`, import a `.zip` or folder in the **Mods** panel, or install one from a [catalogue](#sharing-packages-through-a-catalogue). The live web version loads packages bundled by the project; packages players import in the browser stay on their own devices. When developing in a clone, the dev server (`npm run dev`) also exposes the **Mods** panel.
 
 > **Data only, never code:** Because LibreCorsa's browser origin stores your driver identity key and saved data, mod packages are data-only. Scripts, custom shaders, and HTML are rejected and never executed.
 
@@ -392,13 +392,13 @@ It changes nothing in the package. A car that doesn't drive sanely, or a circuit
 
 In the desktop app, each package in your mods folder has a **Test** button in the **Mods** panel. It runs the same test with the launcher's converter tools and shows what it found below, under **Convert from another game**. A package imported into the browser's own storage isn't a folder the tools can read: put it in the mods folder to test it. In a clone's dev server, run the command above.
 
-## Bundling mods in a self-hosted web build
+## Bundling mods in a web build
 
-The official site does not load folder-based mods. A self-hosted build can opt in for its own hostname and bundle the packages as static files:
+The official site and self-hosted builds can load packages committed in `public/mods/` as static files. Packages imported by players are still stored on their own devices:
 
 1. Put each validated package in `public/mods/<author.name>/`. The package and its assets must be licensed for redistribution.
-2. Set `NEXT_PUBLIC_MODS_HOSTS` at build time to the exact hostname serving the game (for GitHub Pages, `<owner>.github.io`). Do not include a scheme or path. The GitHub Pages workflow in this fork sets its owner hostname automatically.
-3. Run `npm run mod -- index` before `npm run build`. This checks the packages and writes `public/mods/_index.json`; the Pages workflow does this automatically.
+2. Set `NEXT_PUBLIC_MODS_HOSTS` at build time to the exact hostname serving the game (for example, `librecorsa.org` or `<owner>.github.io`). Do not include a scheme or path. The production and GitHub Pages workflows set their hostnames.
+3. Run `npm run mod -- index` before `npm run build`. This checks the packages and writes `public/mods/_index.json`; the deployment workflows do this automatically.
 4. Include the package files in your repository and deploy. `public/mods/` is gitignored for local development, so use `git add -f public/mods/<author.name>` for packages you intend to publish.
 
 The build's base path is applied to package requests, so project Pages sites such as `https://owner.github.io/repo/` can serve the same package layout.
@@ -411,7 +411,7 @@ Because `npm run dev` does not run the production service worker, packages impor
 npm run mod -- index
 ```
 
-This writes `public/mods/_index.json` so the dev server discovers your package immediately (`npm run mod -- import` and `from-circuit` refresh this index automatically when writing to `public/mods/`). Re-run `npm run mod -- index` after editing files so the content hash updates. A production build (`npm run build`, served from `out/` on `localhost`) and the offline launcher run the service worker and support full in-browser imports through the **Mods** panel. The live site does not load mods.
+This writes `public/mods/_index.json` so the dev server discovers your package immediately (`npm run mod -- import` and `from-circuit` refresh this index automatically when writing to `public/mods/`). Re-run `npm run mod -- index` after editing files so the content hash updates. A production build (`npm run build`, served from `out/` on `localhost`) and the offline launcher run the service worker and support full in-browser imports through the **Mods** panel. The live site loads only packages included in its build; local imports are not shared.
 
 ## Sharing packages through a catalogue
 
@@ -433,7 +433,7 @@ This validates each zip with the game's own zip reader and `npm run mod -- check
 
 The game fetches catalogues from two locations whenever the **Mods** panel opens, with a 6-second timeout each:
 
-1. **Local catalogue:** `/mods/_catalogue/catalogue.json` (under the site's base path). The launcher serves its `mods/_catalogue/` folder here (only `catalogue.json`, zips, and preview images; no subfolders), and the dev server serves `public/mods/_catalogue/`. The web version on librecorsa.org does not load mods or read catalogues.
+1. **Local catalogue:** `/mods/_catalogue/catalogue.json` (under the site's base path). The launcher serves its `mods/_catalogue/` folder here (only `catalogue.json`, zips, and preview images; no subfolders), and the dev server serves `public/mods/_catalogue/`. A web build reads catalogues only when it opts into mods with `NEXT_PUBLIC_MODS_HOSTS`.
 2. **Build-configured catalogue:** Set `NEXT_PUBLIC_MOD_CATALOGUE_URL` at build time to an `https://` URL or site-relative path.
 
 If neither source responds or both are empty, the panel hides the catalogue section. If the build-configured catalogue is unreachable (for example, while offline), the panel says so and offers **Try again**. If a package appears in both catalogues, the local entry takes precedence.

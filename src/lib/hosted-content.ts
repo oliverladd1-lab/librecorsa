@@ -1,8 +1,9 @@
 /**
- * What a copy of the game can list. The repository carries no car and no circuit: every one, RISE Motordrome and the
- * LC26 and LC25 Prototypes among them, lives on librecorsa.org only, in the librecorsa-assets R2 bucket, which
- * `cloudflare/worker.js` serves from the same paths. So a build of a clone lists nothing (its pages say where the game
- * is played), `npm run dev` lists the few below, and the deploy (`.github/workflows/deploy-pages.yml`) sets
+ * What a copy of the game can list. The repository carries no built-in car or circuit: every one, RISE Motordrome and
+ * the LC26 and LC25 Prototypes among them, lives on librecorsa.org only, in the librecorsa-assets R2 bucket, which
+ * `cloudflare/worker.js` serves from the same paths. The deploy can also bundle first-party mod packages in public/mods.
+ * So a build of a clone lists no hosted content (its pages say where the game is played), `npm run dev` lists the few
+ * below, and the deploy (`.github/workflows/deploy-pages.yml`) sets
  * `NEXT_PUBLIC_HOSTED_CONTENT=1` to list everything. Set it in `.env.local` too if you have the hosted files in
  * `public/` (they are gitignored).
  */

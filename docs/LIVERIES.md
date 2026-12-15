@@ -84,7 +84,7 @@ Painting follows the same rules: bleed past outlines, reserve near-black for car
 
 ## Try it in the game
 
-Custom liveries go in a mod package loaded by the [LibreCorsa desktop app](modding.md) (the web version on librecorsa.org does not load mods). A single-livery package for the LC26 Prototype looks like this:
+Custom liveries go in a mod package loaded by the [LibreCorsa desktop app](modding.md), or by a web build that bundles that package. On librecorsa.org, only packages bundled by the project are shared; a player's local imports stay on that device. A single-livery package for the LC26 Prototype looks like this:
 
 ```text
 yourname.lc26-liveries/

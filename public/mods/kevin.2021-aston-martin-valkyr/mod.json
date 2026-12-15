@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "kevin.2021-aston-martin-valkyr",
+  "name": "2021 | Aston Martin Valkyrie",
+  "version": "1.0.0",
+  "credit": {
+    "author": "kevin (ケビン)",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/2021-aston-martin-valkyrie-0ad5999a62be459c8f883ea0b58cf876",
+    "authorUrl": "https://sketchfab.com/sohyalebret",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cars": [
+    {
+      "id": "2021_aston_marti",
+      "title": "2021 | Aston Martin Valkyrie",
+      "sub": "2021 · Hypercar",
+      "badge": "Hypercar",
+      "classId": "hypercar",
+      "year": 2021,
+      "physics": "lc-lmdh",
+      "model": "cars/2021_aston_marti/2021_aston_marti.glb",
+      "skins": [
+        {
+          "id": "original",
+          "name": "Original",
+          "swatch": [
+            "#245A86",
+            "#E6E6E6"
+          ]
+        }
+      ],
+      "sound": {
+        "car": "lc-lmdh"
+      },
+      "credit": {
+        "author": "kevin (ケビン)",
+        "license": "CC BY 4.0",
+        "url": "https://sketchfab.com/3d-models/2021-aston-martin-valkyrie-0ad5999a62be459c8f883ea0b58cf876",
+        "authorUrl": "https://sketchfab.com/sohyalebret",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}

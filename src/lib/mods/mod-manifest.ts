@@ -24,7 +24,7 @@ export const MODS_PATH = "/mods";
 
 /**
  * Whether this host serves mod packages: the offline launcher and dev server on loopback, plus any web hosts explicitly
- * named by the self-hosted build. The official site doesn't opt in; its players' mods stay on their own devices.
+ * named by the build. The official site serves its bundled packages; packages players import stay on their devices.
  */
 const SELF_HOSTED_MODS_HOSTS = new Set(
   (process.env.NEXT_PUBLIC_MODS_HOSTS ?? "")

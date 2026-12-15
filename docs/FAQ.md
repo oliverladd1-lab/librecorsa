@@ -103,7 +103,7 @@ No. Content I add myself requires rights clearance. Some ported community mods c
 
 ### Can I paint my own liveries or install mods?
 
-Yes, in the [desktop app](DOWNLOADS.md) (the hosted web version on `librecorsa.org` does not load local mods):
+Yes, in the [desktop app](DOWNLOADS.md) (the hosted web version loads only packages bundled by the project, not local mods):
 
 - **Custom liveries:** painting templates are included for five cars (LC26 Prototype, LC25 Prototype, Mercedes-AMG GT3 Evo, BMW M4 GT3 Evo, and LC-LMDH). See [Painting liveries](LIVERIES.md) for templates and packaging instructions.
 - **Mods and conversions:** place mod packages in `Documents/LibreCorsa/mods/` (see [Making mods](modding.md)), or place Assetto Corsa, Speed Dreams, or Blender circuits and cars in `Documents/LibreCorsa/import/` to convert them directly in the desktop app's **Mods** panel (see [Importing mods from other games](importing-mods.md)).

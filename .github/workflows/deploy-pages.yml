@@ -76,17 +76,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # A car GLB in public/ ships meshopt-compressed. A checkout carries none (every car is hosted, and goes up to R2
-      # compressed: npm run upload-hosted), so this has nothing to do unless one is added.
+      # Compress built-in car models for the download. Hosted built-in cars live in R2; mod packages in public/mods
+      # are separate, self-contained files and are checked/indexed below.
       - name: Compress models for the download
         run: |
           node scripts/cars/compress-car-glb.mjs --all
+
+      - name: Index bundled mods
+        run: npm run mod -- index
 
       - name: Build static export
         env:
           NEXT_PUBLIC_BASE_PATH: ""
           # The online side served by this site's Worker (cloudflare/api): room codes, relay servers, lap boards
           NEXT_PUBLIC_ONLINE_API: "/api"
+          NEXT_PUBLIC_MODS_HOSTS: "librecorsa.org"
           # List every car and circuit: the ones not in the repository are served from R2 (src/lib/hosted-content.ts)
           NEXT_PUBLIC_HOSTED_CONTENT: "1"
           # The build's commit, in a meta tag the anonymous usage totals read (the first seven digits; src/app/layout.tsx)
