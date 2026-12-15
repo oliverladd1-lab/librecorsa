@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "mattdoesblender.499p",
+  "name": "499p",
+  "version": "1.0.0",
+  "credit": {
+    "author": "MattDoesBlender",
+    "license": "CC BY-SA 4.0",
+    "url": "https://sketchfab.com/3d-models/499p-e0fc76e9baa444768f0b2bd10ca30baf",
+    "authorUrl": "https://sketchfab.com/MattDoesBlender",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cars": [
+    {
+      "id": "librecorsa-ferra",
+      "title": "499p",
+      "sub": "2024 · Hypercar",
+      "badge": "Hypercar",
+      "classId": "hypercar",
+      "year": 2024,
+      "physics": "lc-lmdh",
+      "model": "cars/librecorsa-ferra/librecorsa-ferra.glb",
+      "skins": [
+        {
+          "id": "original",
+          "name": "Original",
+          "swatch": [
+            "#245A86",
+            "#E6E6E6"
+          ]
+        }
+      ],
+      "sound": {
+        "car": "lc-lmdh"
+      },
+      "credit": {
+        "author": "MattDoesBlender",
+        "license": "CC BY-SA 4.0",
+        "url": "https://sketchfab.com/3d-models/499p-e0fc76e9baa444768f0b2bd10ca30baf",
+        "authorUrl": "https://sketchfab.com/MattDoesBlender",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    }
+  ]
+}

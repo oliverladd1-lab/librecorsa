@@ -9,8 +9,8 @@ import { disabledPackages, FOLDER_INDEX_PATH, modsStorageAvailable, readInstalle
  * Reads the installed mod packages once per page and adds their content to the game's lists before the menus mount
  * (TrackGate waits for it). Two places hold packages:
  * - "browser": imported in the Mods panel, kept in the browser (mod-store.ts)
- * - "folder": files beside the game, listed in `/mods/_index.json`: `public/mods/` in a clone (`npm run mod -- index`
- *   writes the list), the launcher's `mods/` folder
+ * - "folder": files served beside the game, listed in `/mods/_index.json`: `public/mods/` in a clone or configured web
+ *   build (`npm run mod -- index` writes the list), or the launcher's `mods/` folder
  * A package in both is the browser's copy. A package that fails its checks is listed with its problems and adds nothing.
  */
 
