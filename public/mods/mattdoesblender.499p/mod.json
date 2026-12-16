@@ -2,7 +2,7 @@
   "format": 1,
   "id": "mattdoesblender.499p",
   "name": "499p",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "credit": {
     "author": "MattDoesBlender",
     "license": "CC BY-SA 4.0",
@@ -18,7 +18,10 @@
       "badge": "Hypercar",
       "classId": "hypercar",
       "year": 2024,
-      "physics": "lc-lmdh",
+      "physics": {
+        "base": "lc-lmdh",
+        "file": "cars/librecorsa-ferra/physics.json"
+      },
       "model": "cars/librecorsa-ferra/librecorsa-ferra.glb",
       "skins": [
         {
