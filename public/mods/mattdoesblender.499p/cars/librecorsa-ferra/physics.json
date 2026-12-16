@@ -1,0 +1,107 @@
+{
+  "format": 1,
+  "profile": {
+    "config": {
+      "chassis": {
+        "totalMassKg": 1110,
+        "frontWeightFraction": 0.465,
+        "wheelbase": 3.15
+      },
+      "engine": {
+        "powerCurve": [
+          [0, 0],
+          [1000, 38],
+          [2000, 94],
+          [3000, 170],
+          [4000, 255],
+          [5000, 340],
+          [6000, 425],
+          [7000, 485],
+          [7500, 507],
+          [8000, 500],
+          [8400, 450],
+          [8700, 0]
+        ],
+        "outputPowerCap": {
+          "curve": [
+            [0, 507],
+            [9000, 507]
+          ],
+          "vsSpeedKmh": [
+            [0, 0.6],
+            [115, 0.6],
+            [190, 1],
+            [400, 1]
+          ]
+        }
+      },
+      "ers": {
+        "torqueLut": [
+          [0, 0],
+          [10000, 0]
+        ],
+        "coastLut": [
+          [0, 0],
+          [10000, 0]
+        ],
+        "ERS_MAX_DEPLOY": 0,
+        "maxHarvestW": 0
+      },
+      "hybridDials": {
+        "deployStepsKw": [0],
+        "defaultDeployIndex": 0
+      },
+      "gearbox": {
+        "finalDrive": 3
+      },
+      "aero": {
+        "drag": 0.44
+      },
+      "eAxle": {
+        "torqueLut": [
+          [0, 2200],
+          [870, 2200],
+          [1420, 0]
+        ],
+        "battery": {
+          "dischargeS": 3
+        },
+        "vectoring": 0.4
+      },
+      "tyreCompounds": {
+        "PhysicsTyreCompound_Proto_Soft": {
+          "front": { "width": 0.31, "radius": 0.355 },
+          "rear": { "width": 0.34, "radius": 0.355 }
+        },
+        "PhysicsTyreCompound_Proto_Medium": {
+          "front": { "width": 0.31, "radius": 0.355 },
+          "rear": { "width": 0.34, "radius": 0.355 }
+        },
+        "PhysicsTyreCompound_Proto_Hard": {
+          "front": { "width": 0.31, "radius": 0.355 },
+          "rear": { "width": 0.34, "radius": 0.355 }
+        },
+        "PhysicsTyreCompound_Proto_Intermediate": {
+          "front": { "width": 0.31, "radius": 0.355 },
+          "rear": { "width": 0.34, "radius": 0.355 }
+        },
+        "PhysicsTyreCompound_Proto_Wet": {
+          "front": { "width": 0.31, "radius": 0.355 },
+          "rear": { "width": 0.34, "radius": 0.355 }
+        }
+      }
+    },
+    "speedProfile": {
+      "massKg": 1110,
+      "downforceCoef": 2.2,
+      "dragCoef": 0.59,
+      "rearDownforceShare": 0.56,
+      "rearWeightFraction": 0.535,
+      "muLat": 1.42,
+      "muLong": 1.21,
+      "maxBrakeForceN": 39000,
+      "maxDrivePowerW": 500000,
+      "vMaxMs": 94.4
+    }
+  }
+}
