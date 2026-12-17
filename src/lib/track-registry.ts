@@ -215,9 +215,9 @@ export interface CircuitVenue {
 }
 
 /**
- * The local-only circuits: the Test Pad (`test-content/tracks/test_pad/`, CC0, `scripts/tracks/build-test-pad.ts`), for
- * `npm run dev` and Node scripts without the live site's `NEXT_PUBLIC_HOSTED_CONTENT=1`. Never in a production build:
- * the condition is written out here, on the inlined `process.env` values, so the bundler drops the entry and its name.
+ * The local-only circuits (`test-content/tracks/`, CC0, `scripts/tracks/build-test-pad.ts`), for `npm run dev` and
+ * Node scripts without the live site's `NEXT_PUBLIC_HOSTED_CONTENT=1`. Never in a production build: the condition is
+ * written out here, on the inlined `process.env` values, so the bundler drops the entry and its name.
  */
 const DEV_TRACKS: readonly TrackInfo[] =
   process.env.NODE_ENV === "development" ||
@@ -230,11 +230,30 @@ const DEV_TRACKS: readonly TrackInfo[] =
           country: "LibreCorsa",
           city: "Proving Ground",
           lengthM: 1800,
-          turns: 7,
+          turns: 8,
           direction: "clockwise",
           dataUrl: "/tracks/test_pad/track_data.json",
           credit: {
             title: "Test Pad",
+            author: "LibreCorsa",
+            url: "https://github.com/librecorsa/librecorsa",
+            license: "CC0 1.0",
+            licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+          },
+          quality: "original",
+        },
+        {
+          id: "speed_test",
+          name: "Speed Test Circuit",
+          layout: "Full loop",
+          country: "LibreCorsa",
+          city: "Proving Ground",
+          lengthM: 7200,
+          turns: 8,
+          direction: "clockwise",
+          dataUrl: "/tracks/speed_test/track_data.json",
+          credit: {
+            title: "Speed Test Circuit",
             author: "LibreCorsa",
             url: "https://github.com/librecorsa/librecorsa",
             license: "CC0 1.0",

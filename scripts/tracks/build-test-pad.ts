@@ -1,22 +1,28 @@
 /**
- * Deterministically generates the dev-only flat synthetic circuit (`test-content/tracks/test_pad/track_data.json`)
- * and its CC0 1.0 licence file (`test-content/tracks/test_pad/LICENSE.md`).
+ * Deterministically generates one of two dev-only flat synthetic circuits and its CC0 1.0 licence file.
  *
- * The layout is built entirely from code: a closed 1.80 km clockwise loop on the plane y = 0, 14 m wide, with a
- * ~540 m start/finish straight (20 staggered grid slots behind the line, the game's default grid) and seven corners of varied radius:
- * a medium-fast sweeper, a tight hairpin, a left-right S-chicane, a fast flat-out kink, and two medium corners back
- * onto the straight. No 3D mesh URL is emitted; the simulator renders it with the procedural stand-in.
+ * The Test Pad is a closed 1.80 km clockwise loop with eight corners. Speed Test Circuit scales the same layout
+ * uniformly to 7.20 km, including a roughly 2 km start/finish straight for maximum-speed runs. No 3D mesh URL is
+ * emitted; the simulator renders each with the procedural stand-in.
  *
- *   npx tsx scripts/tracks/build-test-pad.ts
+ *   npx tsx scripts/tracks/build-test-pad.ts test_pad
+ *   npx tsx scripts/tracks/build-test-pad.ts speed_test
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const ROOT = path.resolve(__dirname, "../..");
-const OUT_DIR = path.join(ROOT, "test-content/tracks/test_pad");
-const TARGET_LENGTH_M = 1800;
+const TRACKS = {
+  test_pad: { name: "Test Pad", targetLengthM: 1800 },
+  speed_test: { name: "Speed Test Circuit", targetLengthM: 7200 },
+} as const;
+const TRACK_ID = process.argv[2] || "test_pad";
+const TRACK = TRACKS[TRACK_ID as keyof typeof TRACKS];
+if (!TRACK) throw new Error(`Unknown test circuit "${TRACK_ID}" (choose ${Object.keys(TRACKS).join(" or ")})`);
+const OUT_DIR = path.join(ROOT, "test-content/tracks", TRACK_ID);
+const TARGET_LENGTH_M = TRACK.targetLengthM;
 const SAMPLE_SPACING_M = 5;
-const NUM_SAMPLES = TARGET_LENGTH_M / SAMPLE_SPACING_M; // 360
+const NUM_SAMPLES = TARGET_LENGTH_M / SAMPLE_SPACING_M;
 const ROAD_WIDTH_M = 14;
 const HALF_WIDTH_M = ROAD_WIDTH_M / 2;
 const LAT_PROFILE_OFFSETS = [-12, -8, -5, -2.5, 0, 2.5, 5, 8, 12];
@@ -125,11 +131,22 @@ function buildBlueprint(mainLen: number, westLen: number): Segment[] {
     {
       kind: "turn",
       number: 7,
-      name: "Turn 7 - Final Corner",
+      name: "Turn 7 - Final Corner Entry",
       complexName: "Final Corner",
       radiusM: 44,
-      angleDeg: 90,
+      angleDeg: 50,
       rampM: 18,
+      sector: 3,
+    },
+    { kind: "straight", len: 20, label: "final_corner_link" },
+    {
+      kind: "turn",
+      number: 8,
+      name: "Turn 8 - Final Corner Exit",
+      complexName: "Final Corner",
+      radiusM: 44,
+      angleDeg: 40,
+      rampM: 14,
       sector: 3,
     },
   ];
@@ -731,9 +748,9 @@ function buildTrackJson() {
 
   const data = {
     metadata: {
-      name: "Test Pad",
-      shortName: "Test Pad",
-      description: `Flat ${(TARGET_LENGTH_M / 1000).toFixed(2)} km synthetic circuit generated from code (scripts/tracks/build-test-pad.ts): ${Math.round(scaledMainLen)} m main straight, medium sweeper, hairpin, S-chicane and fast kink.`,
+      name: TRACK.name,
+      shortName: TRACK.name,
+      description: `Flat ${(TARGET_LENGTH_M / 1000).toFixed(2)} km synthetic eight-turn circuit generated from code (scripts/tracks/build-test-pad.ts): ${Math.round(scaledMainLen)} m main straight, medium sweeper, hairpin, S-chicane and fast kink.`,
       country: "LibreCorsa",
       city: "Proving Ground",
       lengthMeters: TARGET_LENGTH_M,
@@ -781,9 +798,9 @@ function buildTrackJson() {
   return { data, scaledMainLen, scaledWestLen, minGapM };
 }
 
-const LICENSE_TEXT = `# Test Pad licence
+const LICENSE_TEXT = `# ${TRACK.name} licence
 
-The Test Pad circuit (\`test-content/tracks/test_pad/track_data.json\`) was created for LibreCorsa and generated from code by \`scripts/tracks/build-test-pad.ts\`.
+The ${TRACK.name} circuit (\`test-content/tracks/${TRACK_ID}/track_data.json\`) was created for LibreCorsa and generated from code by \`scripts/tracks/build-test-pad.ts\`.
 
 It is dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0) Public Domain Dedication**:
 https://creativecommons.org/publicdomain/zero/1.0/
