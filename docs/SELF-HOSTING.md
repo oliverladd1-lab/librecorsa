@@ -10,7 +10,7 @@ Running `npm run build` outputs a self-contained static bundle to `./out` (inclu
 - Peer-to-peer multiplayer rooms paired via the public PeerJS broker (plus manual WebRTC offer/answer and local-tab racing)
 - Browser-local personal bests
 
-A fresh clone contains no cars or circuits. All hosted circuits (including **RISE Motordrome**) and cars (including the **LC26** and **LC25 Prototypes**) live outside git in R2 on librecorsa.org and are listed only when built with `NEXT_PUBLIC_HOSTED_CONTENT=1`. A plain clone therefore builds with nothing to drive, and its home page, car list, and `/play` state this clearly. To host a playable copy, bring your own circuits and cars (see [Porting circuits](PORTING-TRACKS.md)) under your own name (see the [trademark policy](../TRADEMARK.md)).
+A fresh clone includes two first-party CC0 test circuits. Other hosted circuits (including **RISE Motordrome**) and cars (including the **LC26** and **LC25 Prototypes**) live outside git in R2 on librecorsa.org and are listed when built with `NEXT_PUBLIC_HOSTED_CONTENT=1`. A plain clone therefore has circuits to drive but no cars, and its home page, car list, and `/play` explain the missing content. To host a playable copy, bring your own circuits and cars (see [Porting circuits](PORTING-TRACKS.md)) under your own name (see the [trademark policy](../TRADEMARK.md)).
 
 ## Full online backend (Cloudflare Worker)
 

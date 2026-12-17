@@ -1,6 +1,6 @@
 # Porting cars
 
-A fresh clone of LibreCorsa ships with no built-in car or circuit; `npm run dev` lists RISE Motordrome and the LC26 and LC25 Prototypes, fetched from librecorsa.org. This guide covers porting additional cars into a local clone from two sources:
+A fresh clone of LibreCorsa includes two first-party CC0 test circuits and no built-in cars; `npm run dev` also lists RISE Motordrome and the LC26 and LC25 Prototypes, fetched from librecorsa.org. This guide covers porting additional cars into a local clone from two sources:
 
 - **Car mods from other racing sims:** Folders containing `.kn5` geometry, skins, and FMOD `.bank` audio.
 - **Sketchfab-style 3D models:** Standalone `.glb` / `.gltf` downloads.

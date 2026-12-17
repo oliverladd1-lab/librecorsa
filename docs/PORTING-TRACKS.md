@@ -1,6 +1,6 @@
 # Porting circuits
 
-A local clone of LibreCorsa includes one circuit, RISE Motordrome; all other hosted circuits live in R2 and are gitignored. This guide explains how to convert an Assetto Corsa track mod for a local build, and how to model and build an original circuit from scratch in Blender.
+A local clone of LibreCorsa includes two first-party CC0 test circuits; hosted circuits such as RISE Motordrome live in R2 and are gitignored. This guide explains how to convert an Assetto Corsa track mod for a local build, and how to model and build an original circuit from scratch in Blender.
 
 For F1 25 `.erp` track archives, see [Porting a circuit from an F1 25 mod](PORTING-F1-MODS.md). For rFactor 1 circuit mods, see [Porting a circuit from an rFactor mod](PORTING-RFACTOR.md).
 

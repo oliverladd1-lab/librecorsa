@@ -8,7 +8,7 @@ A map of the repository showing where each subsystem lives and how the parts con
 - **`/play` is the game.** `TrackGate` loads the circuit, `LibreCorsaSimulator` is the React shell (menus, settings, HUD), and `DriveSession` owns the renderer, scene, player's car, and frame loop.
 - **Physics runs in a Web Worker by default** at 500 Hz in fixed 2 ms steps. The page renders with Three.js and sends inputs.
 - **The online side is optional.** A Cloudflare Worker (`cloudflare/`) serves rooms, races, lap boards, accounts, and the usage counter. Without it, the game still supports peer-to-peer rooms and local lap times.
-- **Cars and circuits are not stored in git.** All assets (including RISE Motordrome and the LC26 and LC25 Prototypes) are served from R2 on librecorsa.org. `npm run dev` fetches RISE Motordrome, the LC26, and the LC25 on demand, and `npm run fetch-dev-content` downloads them into `public/` for local scripts. Car physics live in code under `src/lib/sim/`.
+- **Hosted cars and circuits live outside git.** Two first-party CC0 test circuits are included in `public/tracks/`; other circuits (including RISE Motordrome) and cars (including the LC26 and LC25 Prototypes) are served from R2 on librecorsa.org. `npm run dev` fetches RISE Motordrome, the LC26, and the LC25 on demand, and `npm run fetch-dev-content` downloads them into `public/` for local scripts. Car physics live in code under `src/lib/sim/`.
 
 ## Where things are
 
@@ -69,7 +69,7 @@ The active circuit is stored as a module-level global (`src/lib/track-data.ts`),
 
 - **`public/tracks/index.json`** lists every circuit: id, layout, length, credit, kind, and data location.
 - **`public/tracks/<id>/track_data.json`** holds circuit metadata, DRS zones, cameras, turns, sectors, grid, pit lane, track limits, and samples every few metres along the lap with racing lines. Its schema is defined in `src/lib/track-json.ts` (with RISE Motordrome's short layout as the reference) and read by `src/lib/track-data.ts`.
-- **`src/lib/track-registry.ts`** lists and loads circuits. `src/lib/hosted-content.ts` controls which content a build exposes: everything when `NEXT_PUBLIC_HOSTED_CONTENT=1`, only in-repo assets without it (no circuits or cars), plus RISE Motordrome, the LC26, and the LC25 under `npm run dev`. Every circuit's track data is fetched on open, including the default.
+- **`src/lib/track-registry.ts`** lists and loads circuits. `src/lib/hosted-content.ts` controls which content a build exposes: everything when `NEXT_PUBLIC_HOSTED_CONTENT=1`, the two in-repo test circuits without it (no cars), plus RISE Motordrome, the LC26, and the LC25 under `npm run dev`. Every circuit's track data is fetched on open, including the default.
 - **Converters** in `scripts/tracks/`: `port_ac_track.py` imports Assetto Corsa mods and `build_blender_track.py` exports circuits modelled in Blender. Both output the GLB and `track_data.json` and optimise racing lines. RISE Motordrome's Blender source lives with the hosted circuit outside the repository. See [Porting circuits](PORTING-TRACKS.md).
 
 ## Rendering

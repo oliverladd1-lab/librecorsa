@@ -930,5 +930,43 @@
     },
     "type": "oval",
     "quality": "sim"
+  },
+  {
+    "id": "test_pad",
+    "name": "Test Pad",
+    "layout": "Full loop",
+    "country": "LibreCorsa",
+    "city": "Proving Ground",
+    "lengthM": 1800,
+    "turns": 8,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/test_pad/track_data.json",
+    "credit": {
+      "title": "Test Pad",
+      "author": "LibreCorsa",
+      "url": "https://github.com/librecorsa/librecorsa",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
+  },
+  {
+    "id": "speed_test",
+    "name": "Speed Test Circuit",
+    "layout": "Full loop",
+    "country": "LibreCorsa",
+    "city": "Proving Ground",
+    "lengthM": 7200,
+    "turns": 8,
+    "direction": "clockwise",
+    "dataUrl": "/tracks/speed_test/track_data.json",
+    "credit": {
+      "title": "Speed Test Circuit",
+      "author": "LibreCorsa",
+      "url": "https://github.com/librecorsa/librecorsa",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    "quality": "original"
   }
 ]

@@ -64,7 +64,7 @@ check('a reversing car (negative speed) is never braked', at('high', -20, 590) =
 
 // Closed loop on the Test Pad: a driver who only steers (aims at the centreline a speed-scaled distance ahead), with
 // auto accelerate on, for 60 s from a flying start
-setActiveTrack('test_pad', JSON.parse(readFileSync('test-content/tracks/test_pad/track_data.json', 'utf8')) as RawTrackJson);
+setActiveTrack('test_pad', JSON.parse(readFileSync('public/tracks/test_pad/track_data.json', 'utf8')) as RawTrackJson);
 const pad = getActiveTrackData(1200);
 const PAD_L = pad.totalLengthM;
 const HALF_WIDTH_M = 7;
