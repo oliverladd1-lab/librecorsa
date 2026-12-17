@@ -215,60 +215,10 @@ export interface CircuitVenue {
 }
 
 /**
- * The local-only circuits (`test-content/tracks/`, CC0, `scripts/tracks/build-test-pad.ts`), for `npm run dev` and
- * Node scripts without the live site's `NEXT_PUBLIC_HOSTED_CONTENT=1`. Never in a production build: the condition is
- * written out here, on the inlined `process.env` values, so the bundler drops the entry and its name.
- */
-const DEV_TRACKS: readonly TrackInfo[] =
-  process.env.NODE_ENV === "development" ||
-  (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_HOSTED_CONTENT !== "1")
-    ? [
-        {
-          id: "test_pad",
-          name: "Test Pad",
-          layout: "Full loop",
-          country: "LibreCorsa",
-          city: "Proving Ground",
-          lengthM: 1800,
-          turns: 8,
-          direction: "clockwise",
-          dataUrl: "/tracks/test_pad/track_data.json",
-          credit: {
-            title: "Test Pad",
-            author: "LibreCorsa",
-            url: "https://github.com/librecorsa/librecorsa",
-            license: "CC0 1.0",
-            licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
-          quality: "original",
-        },
-        {
-          id: "speed_test",
-          name: "Speed Test Circuit",
-          layout: "Full loop",
-          country: "LibreCorsa",
-          city: "Proving Ground",
-          lengthM: 7200,
-          turns: 8,
-          direction: "clockwise",
-          dataUrl: "/tracks/speed_test/track_data.json",
-          credit: {
-            title: "Speed Test Circuit",
-            author: "LibreCorsa",
-            url: "https://github.com/librecorsa/librecorsa",
-            license: "CC0 1.0",
-            licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-          },
-          quality: "original",
-        },
-      ]
-    : [];
-
-/**
  * On librecorsa.org every circuit; in a clone of the repository only the ones it carries (`hosted-content.ts`).
  * Unlisted ones included: an id resolves wherever it comes from, and only the lists leave them out (`LISTED_TRACKS`).
  */
-export const TRACKS: TrackInfo[] = [...(trackIndex as TrackInfo[]).filter((t) => trackListed(t.id)), ...DEV_TRACKS];
+export const TRACKS: TrackInfo[] = (trackIndex as TrackInfo[]).filter((t) => trackListed(t.id));
 
 /** `?track=<id>`: the circuit a link opens. Read in the browser only, so the static pages (home) list without it */
 export const LINKED_TRACK_ID: string | null = (() => {

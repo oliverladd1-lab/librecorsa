@@ -1,6 +1,7 @@
 /**
- * What a copy of the game can list. The repository carries no built-in car or circuit: every one, RISE Motordrome and
- * the LC26 and LC25 Prototypes among them, lives on librecorsa.org only, in the librecorsa-assets R2 bucket, which
+ * What a copy of the game can list. The repository carries two first-party CC0 test circuits and no built-in cars;
+ * the other circuits, RISE Motordrome and the LC26 and LC25 Prototypes among them, live on librecorsa.org only, in
+ * the librecorsa-assets R2 bucket, which
  * `cloudflare/worker.js` serves from the same paths. The deploy can also bundle first-party mod packages in public/mods.
  * So a build of a clone lists no hosted content (its pages say where the game is played), `npm run dev` lists the few
  * below, and the deploy (`.github/workflows/deploy-pages.yml`) sets
@@ -32,8 +33,8 @@ const hostedListed = (id: string): boolean => HOSTED_LISTED && (HOSTED_ALLOW ===
 /** The cars in the repository: none, every one is hosted */
 export const REPO_CAR_IDS: ReadonlySet<string> = new Set([]);
 
-/** The circuits in the repository: none, every one is hosted */
-export const REPO_TRACK_IDS: ReadonlySet<string> = new Set([]);
+/** The first-party CC0 test circuits in the repository; other circuits are hosted */
+export const REPO_TRACK_IDS: ReadonlySet<string> = new Set(["test_pad", "speed_test"]);
 
 /**
  * What `npm run dev` lists beyond the repository's own: RISE Motordrome, the LC26 and the LC25, so a contributor can

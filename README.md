@@ -250,9 +250,9 @@ npm run build            # static export into ./out
 The tech is **Next.js 16** (static export), **React 19**, **Three.js** (WebGL2, AgX tone mapping, PBR), the **Web Audio API**, **WebRTC**, **WebHID** and **Tailwind CSS 4**.
 
 ### What's in the repository
-A fresh clone does not include car or circuit assets. All circuits and cars (including **RISE Motordrome** and the **LC26** and **LC25 Prototypes**) are gitignored and hosted on librecorsa.org in the `librecorsa-assets` R2 bucket, served by `cloudflare/worker.js`. Vehicle physics live in the repository under `src/lib/sim/`.
+A fresh clone includes two first-party CC0 test circuits: the Test Pad and Speed Test Circuit. Other circuits and cars (including **RISE Motordrome** and the **LC26** and **LC25 Prototypes**) are hosted on librecorsa.org in the `librecorsa-assets` R2 bucket, served by `cloudflare/worker.js`. Vehicle physics live in the repository under `src/lib/sim/`.
 
-`npm run dev` fetches RISE Motordrome, the LC26, and the LC25 from librecorsa.org on demand so you can run the simulator immediately. A static export of a clone (`npm run build`) builds without circuits or cars and displays a notice. Run `npm run fetch-dev-content` to download those three assets into `public/` for verification suites and headless races (otherwise tests that require them skip). See [Architecture](docs/ARCHITECTURE.md) for details.
+`npm run dev` fetches RISE Motordrome, the LC26, and the LC25 from librecorsa.org on demand. A static export includes the two test circuits but no cars, and displays a notice when no other content is available. Run `npm run fetch-dev-content` to download the hosted assets into `public/` for verification suites and headless races (otherwise tests that require them skip). See [Architecture](docs/ARCHITECTURE.md) for details.
 
 To add a car or circuit, see [Porting a car](docs/PORTING-CARS.md) and [Porting a circuit](docs/PORTING-TRACKS.md). To distribute content without modifying the codebase, build a [mod package](docs/modding.md) (see also [Painting liveries](docs/LIVERIES.md)); players install mods in the desktop app, while librecorsa.org does not load user mods. To publish hosted content, upload its folder with `npm run upload-hosted -- public/cars/<id>` ([Hosted content](docs/HOSTED-CONTENT.md)) and push to `main` to refresh the edge cache.
 

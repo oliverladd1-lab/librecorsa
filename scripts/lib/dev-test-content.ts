@@ -58,8 +58,8 @@ function discoverPackages(root: string, maxDepth = 3): Map<string, string> {
 const CIRCUIT_ID = /^[a-z0-9][a-z0-9_-]{0,31}$/;
 
 /**
- * Circuit folders under `root/tracks/` that are not mod packages: a `track_data.json` and no `mod.json` (the Test Pad,
- * which has no model, as a mod circuit must). Served at `/tracks/<id>/...`, where the game's own circuits live.
+ * Circuit folders under `root/tracks/` that are not mod packages: a `track_data.json` and no `mod.json`. Served at
+ * `/tracks/<id>/...`, where the game's own circuits live.
  */
 function discoverCircuits(root: string): Map<string, string> {
   const circuits = new Map<string, string>();

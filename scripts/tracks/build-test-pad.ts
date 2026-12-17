@@ -1,5 +1,5 @@
 /**
- * Deterministically generates one of two dev-only flat synthetic circuits and its CC0 1.0 licence file.
+ * Deterministically generates one of two flat CC0 test circuits and its licence file in public/tracks/.
  *
  * The Test Pad is a closed 1.80 km clockwise loop with eight corners. Speed Test Circuit scales the same layout
  * uniformly to 7.20 km, including a roughly 2 km start/finish straight for maximum-speed runs. No 3D mesh URL is
@@ -19,7 +19,7 @@ const TRACKS = {
 const TRACK_ID = process.argv[2] || "test_pad";
 const TRACK = TRACKS[TRACK_ID as keyof typeof TRACKS];
 if (!TRACK) throw new Error(`Unknown test circuit "${TRACK_ID}" (choose ${Object.keys(TRACKS).join(" or ")})`);
-const OUT_DIR = path.join(ROOT, "test-content/tracks", TRACK_ID);
+const OUT_DIR = path.join(ROOT, "public/tracks", TRACK_ID);
 const TARGET_LENGTH_M = TRACK.targetLengthM;
 const SAMPLE_SPACING_M = 5;
 const NUM_SAMPLES = TARGET_LENGTH_M / SAMPLE_SPACING_M;
@@ -800,7 +800,7 @@ function buildTrackJson() {
 
 const LICENSE_TEXT = `# ${TRACK.name} licence
 
-The ${TRACK.name} circuit (\`test-content/tracks/${TRACK_ID}/track_data.json\`) was created for LibreCorsa and generated from code by \`scripts/tracks/build-test-pad.ts\`.
+The ${TRACK.name} circuit (\`public/tracks/${TRACK_ID}/track_data.json\`) was created for LibreCorsa and generated from code by \`scripts/tracks/build-test-pad.ts\`.
 
 It is dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0) Public Domain Dedication**:
 https://creativecommons.org/publicdomain/zero/1.0/

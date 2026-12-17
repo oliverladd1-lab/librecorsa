@@ -65,10 +65,14 @@ UI-RESEARCH-*.md
 /scripts/__*
 
 # Hosted-only cars and circuits: served on librecorsa.org from the librecorsa-assets R2 bucket
-# (npm run upload-hosted), never committed. The repository carries no car and no circuit
-# (src/lib/hosted-content.ts); `npm run fetch-dev-content` puts RISE Motordrome, the LC26 and the LC25 here for the scripts
+# (npm run upload-hosted), ordinarily never committed. The first-party CC0 test circuits below are exceptions.
+# `npm run fetch-dev-content` puts RISE Motordrome, the LC26 and the LC25 here for the scripts
 /public/tracks/*
 !/public/tracks/index.json
+!/public/tracks/test_pad/
+!/public/tracks/test_pad/**
+!/public/tracks/speed_test/
+!/public/tracks/speed_test/**
 /public/cars/*
 /public/gt3/
 # The LC26's first engine bank (src/lib/sim/lc26-audio.ts) and its car pictures, hosted with the car

@@ -1,6 +1,6 @@
-# Test Pad licence
+# Speed Test Circuit licence
 
-The Test Pad circuit (`test-content/tracks/test_pad/track_data.json`) was created for LibreCorsa and generated from code by `scripts/tracks/build-test-pad.ts`.
+The Speed Test Circuit circuit (`public/tracks/speed_test/track_data.json`) was created for LibreCorsa and generated from code by `scripts/tracks/build-test-pad.ts`.
 
 It is dedicated to the public domain under **CC0 1.0 Universal (CC0 1.0) Public Domain Dedication**:
 https://creativecommons.org/publicdomain/zero/1.0/
