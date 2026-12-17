@@ -2,6 +2,10 @@
   "format": 1,
   "packages": [
     {
+      "id": "007.huracan-gt3-evo2",
+      "hash": "5d61cf403fadb4d82b1281828bd23d394b83db41c633ddc5e51fc8dd61c43cdc"
+    },
+    {
       "id": "kevin.2021-aston-martin-valkyr",
       "hash": "2638d23c1bc49a0a5a66f17d4c70b11908e64edd3f06b21a65f23edb1b53441e"
     },

@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "007.huracan-gt3-evo2",
+  "name": "2023 Lamborghini Huracán GT3 EVO2",
+  "version": "1.0.0",
+  "credit": {
+    "author": "007",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/2023-lamborghini-huracan-gt3-evo-2-a6e73542840e4f1abc524004a64955dc",
+    "authorUrl": "https://sketchfab.com/tangwang920",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cars": [
+    {
+      "id": "huracan-gt3-evo2",
+      "title": "2023 Lamborghini Huracán GT3 EVO2",
+      "sub": "2023 · GT",
+      "badge": "GT",
+      "classId": "gt3",
+      "year": 2023,
+      "physics": "amg-gt3",
+      "model": "cars/huracan-gt3-evo2/huracan-gt3-evo2.glb",
+      "skins": [
+        {
+          "id": "original",
+          "name": "Original",
+          "swatch": [
+            "#245A86",
+            "#E6E6E6"
+          ]
+        }
+      ],
+      "sound": {
+        "car": "amg-gt3"
+      },
+      "credit": {
+        "author": "007",
+        "license": "CC BY 4.0",
+        "url": "https://sketchfab.com/3d-models/2023-lamborghini-huracan-gt3-evo-2-a6e73542840e4f1abc524004a64955dc",
+        "authorUrl": "https://sketchfab.com/tangwang920",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    }
+  ]
+}
