@@ -102,7 +102,13 @@ function load(id: string): { track: BuiltTrackData; root: THREE.Object3D; ground
     noteSkip(id, data);
     return null;
   }
-  const raw = JSON.parse(fs.readFileSync(data, 'utf8')) as RawTrackJson & { metadata: { mesh: { url: string } } };
+  const raw = JSON.parse(fs.readFileSync(data, 'utf8')) as Omit<RawTrackJson, 'metadata'> & {
+    metadata: Omit<RawTrackJson['metadata'], 'mesh'> & { mesh?: RawTrackJson['metadata']['mesh'] };
+  };
+  if (!raw.metadata.mesh) {
+    console.log(`  SKIP  ${id}: no mesh metadata (procedural circuit)`);
+    return null;
+  }
   const files = trackModelFiles({ id, meshUrl: raw.metadata.mesh.url });
   if (!hasFile(files.path)) {
     noteSkip(id, files.path);

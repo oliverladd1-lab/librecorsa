@@ -1,6 +1,6 @@
 /**
  * Every circuit's pit lane (src/lib/sim/pit/pit-lane.ts), against its own lap:
- *   - the layouts with no pit lane have none (hill climbs, Dunsfold's teardrop, Spielberg's inner loop, the SpeedVegas kart circuit);
+ *   - the layouts with no pit lane have none (hill climbs, Dunsfold's teardrop, Spielberg's inner loop, the SpeedVegas kart circuit, and the test circuits);
  *   - a car driven down the lane joins it at the entry, is in the speed-limit zone for most of it, reaches every pit box,
  *     and its lap position only goes forward, crossing the line at most once;
  *   - a car running wide on either side of the lap, 1 to 6 m past the road edge, is never in the lane except where the
@@ -41,7 +41,7 @@ import { trackColliders } from "../../src/lib/sim/track-colliders";
 import { createAmgGt3Sim } from "../../src/lib/sim/gt3/AmgGt3Sim";
 import { loadTrackGeometry, trackModelFiles } from "../lib/glb-geometry";
 
-const NO_PIT_LANE = new Set(["borgloh", "goodwood", "dunsfold", "spielberg_inner", "speedvegas_kart"]);
+const NO_PIT_LANE = new Set(["borgloh", "goodwood", "dunsfold", "spielberg_inner", "speedvegas_kart", "test_pad", "speed_test"]);
 /**
  * The circuit's own pit speed-limit board, where it stands beside the entry line far down the entry road (world x/z,
  * track frame): the middle of the round "80" sign's face in each layout's model (Okayama's `misc.dds`, Chang's
